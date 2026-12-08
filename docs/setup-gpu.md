@@ -13,14 +13,16 @@ nvidia-smi
 
 确认架构为 `x86_64`，并能看到分配给你的 NVIDIA 显卡和 `Driver Version`。如果 `nvidia-smi` 失败，应先处理服务器或容器的 GPU 可见性，再安装 Python 依赖。
 
-本文提供两种常用安装源：
+本文提供以下官方安装源（按显卡架构和驱动版本选择）：
 
-| 安装包 | Linux 驱动版本要求 | 官方源 |
-|---|---|---|
-| CUDA 12.6 | ≥ `550.54.14` | `https://www.paddlepaddle.org.cn/packages/stable/cu126/` |
-| CUDA 11.8 | ≥ `450.80.02` | `https://www.paddlepaddle.org.cn/packages/stable/cu118/` |
+| 安装包 | Linux 驱动版本要求 | 适用说明 | 官方源 |
+|---|---|---|---|
+| CUDA 12.9 | ≥ `575.57.08`（推荐 575+） | **RTX 50 系列（如 RTX 5060，Blackwell / `sm_120` 架构）推荐** | `https://www.paddlepaddle.org.cn/packages/stable/cu129/` |
+| CUDA 13.0 | ≥ `580.65.06` | RTX 50 系列（驱动已支持 CUDA 13.0 时可选） | `https://www.paddlepaddle.org.cn/packages/stable/cu130/` |
+| CUDA 12.6 | ≥ `550.54.14` | RTX 30/40 系列等较早期 CUDA 12 显卡 | `https://www.paddlepaddle.org.cn/packages/stable/cu126/` |
+| CUDA 11.8 | ≥ `450.80.02` | 旧驱动环境 | `https://www.paddlepaddle.org.cn/packages/stable/cu118/` |
 
-这些是驱动的最低要求，仍需确认具体显卡架构受到所选安装包支持；新架构显卡不能仅凭驱动版本选择旧 CUDA 包。RTX 50 系列等新显卡应按[飞桨官方安装页面](https://www.paddlepaddle.org.cn/install/quick)选择对应的构建。
+这些是驱动的最低要求，仍需确认具体显卡架构受到所选安装包支持；新架构显卡不能仅凭驱动版本选择旧 CUDA 包。RTX 5060 等 RTX 50 系列显卡必须使用 `cu129` 或 `cu130` 构建，勿使用 `cu126`/`cu118`；也可对照[飞桨官方安装页面](https://www.paddlepaddle.org.cn/install/quick)确认最新支持情况。
 
 安装包按驱动能力选择，`nvidia-smi` 显示的 CUDA 版本不是本地已安装 Toolkit 的版本。官方 pip 安装会提供运行依赖，通常无需另外用 conda 安装 `cudatoolkit` 或手动配置 `LD_LIBRARY_PATH`。驱动要求及依赖说明见[官方 PaddleX 安装文档](https://paddlepaddle.github.io/PaddleX/latest/installation/paddlepaddle_install.html)和[官方 Linux 安装文档](https://www.paddlepaddle.org.cn/documentation/docs/zh/3.3/install/pip/linux-pip.html)。
 
@@ -67,7 +69,25 @@ python -m pip install --upgrade pip
 
 ## 4. 安装依赖
 
-以下两套命令按服务器驱动和显卡支持情况选择一套执行。清单同时包含 GPU Paddle、科学计算和 Jupyter 依赖；`--extra-index-url` 用于补充对应 CUDA 版本的官方源。
+以下几套命令按服务器驱动和显卡架构选择一套执行。清单同时包含 GPU Paddle、科学计算和 Jupyter 依赖；`--extra-index-url` 用于补充对应 CUDA 版本的官方源。
+
+### CUDA 12.9（RTX 50 系列，如 RTX 5060 推荐）
+
+```bash
+python -m pip install -r docs/gpu/require.txt \
+  --extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu129/
+
+python -m pip check
+```
+
+### CUDA 13.0（RTX 50 系列且驱动支持 CUDA 13.0）
+
+```bash
+python -m pip install -r docs/gpu/require.txt \
+  --extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu130/
+
+python -m pip check
+```
 
 ### CUDA 12.6
 
