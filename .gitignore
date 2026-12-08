@@ -1,0 +1,14 @@
+# 运行时生成的数据、缓存、模型、指标和预测结果
+/work/
+
+# 原始数据由使用者另行准备
+/data/
+
+# Python 和 Jupyter 缓存
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 本地编辑器和系统文件
+/.vscode/
+.DS_Store

@@ -1,0 +1,3 @@
+# 保留原 CPU 安装入口；完整步骤见 docs/setup-cpu.md。
+# GPU 安装请使用 docs/setup-gpu.md，不要同时安装两种 PaddlePaddle。
+-r docs/cpu/require.txt
