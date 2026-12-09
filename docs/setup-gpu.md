@@ -89,6 +89,16 @@ python -m pip install -r docs/gpu/require.txt \
 python -m pip check
 ```
 
+### CUDA 12.9（本机 RTX 5060）
+
+RTX 50 系列使用此构建。已有同版本的其他 CUDA 构建时需要重新安装：
+
+```bash
+python -m pip install --upgrade --force-reinstall paddlepaddle-gpu==3.3.1 \
+  -i https://www.paddlepaddle.org.cn/packages/stable/cu129/
+python -m pip check
+```
+
 ### CUDA 12.6
 
 ```bash
@@ -265,3 +275,7 @@ export SW_BATCH_SIZE=8
 - **图表中文显示为方框**：系统安装 Noto Sans CJK SC 等受支持的中文字体后，重新启动内核。
 
 PaddlePaddle GPU 3.3.1 的安装命令还可参考[飞桨官方 FastDeploy 文档](https://paddlepaddle.github.io/FastDeploy/zh/get_started/installation/nvidia_gpu/)中的 Paddle 安装部分；本项目不需要安装 FastDeploy。
+
+### 训练 ZIP 局部损坏
+
+Notebook 会跳过无法读取或解码的训练图片，并将路径和错误写入 `work/outputs/data_issues.json`，这些图片不参与训练。当前训练包有 158 个损坏条目，建议从课程来源重新下载完整训练包后再做正式实验。测试包的 400 张图片仍要求完整，读取失败会停止，避免生成不完整提交。
